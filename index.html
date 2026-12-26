@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="متجر الكتب والدورات الرقمية">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>حكمة | متجر رقمي</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="حكمة">
+      <span class="brand-mark">ح</span>
+      <span>حكمة</span>
+    </div>
+    <button id="authButton" class="icon-button" type="button">تسجيل الدخول</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">تعلم أينما كنت</p>
+      <h1>الكتب والدورات التي تطوّر حياتك</h1>
+    </section>
+
+    <nav id="categoryTabs" class="tabs" aria-label="تصنيفات المحتوى"></nav>
+    <section id="catalog" class="catalog" aria-live="polite"></section>
+  </main>
+
+  <dialog id="purchaseDialog" class="modal">
+    <form id="purchaseForm" method="dialog">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">إتمام الطلب</p>
+          <h2 id="purchaseTitle">شراء المحتوى</h2>
+        </div>
+        <button class="close-button" type="button" data-close-modal aria-label="إغلاق">×</button>
+      </div>
+      <div class="payment-summary">
+        <div><span>حساب شام كاش</span><strong id="shamAccount">—</strong></div>
+        <div><span>المبلغ</span><strong id="purchaseAmount">—</strong></div>
+      </div>
+      <label for="txid">رقم عملية التحويل (TXID)</label>
+      <input id="txid" name="txid" autocomplete="off" inputmode="text" minlength="6" maxlength="64" required placeholder="أدخل رقم العملية">
+      <p id="txidError" class="error" role="alert"></p>
+      <button class="primary-button" type="submit">إرسال طلب الشراء</button>
+      <p class="notice">لن يظهر المحتوى حتى تتم مراجعة طلبك واعتماده.</p>
+    </form>
+  </dialog>
+
+  <dialog id="authDialog" class="modal">
+    <form id="authForm">
+      <div class="modal-head">
+        <h2>تسجيل الدخول</h2>
+        <button class="close-button" type="button" data-close-auth aria-label="إغلاق">×</button>
+      </div>
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" required autocomplete="email">
+      <button class="primary-button" type="submit">إرسال رابط الدخول</button>
+      <p id="authStatus" class="notice"></p>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
