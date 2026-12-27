@@ -18,7 +18,7 @@ python -m http.server 4173
 2. نفذ [`sql/schema.sql`](sql/schema.sql) في SQL Editor.
 3. استبدل القيم الوهمية في `app.js` و`admin/admin.js` وبملف `.env.example` مرجعياً.
 4. أنشئ Storage bucket باسم `digital-content` كـ private وارفع ملفات PDF والفيديو داخله.
-5. أضف مسارات المنتجات إلى جدول `products` و`storage_path`، مثلاً `pdfs/book.pdf`.
+5. أضف مسارات المنتجات إلى جدول `products` و`storage_path`، مثلاً `resources/lesson.pdf`.
 6. انشر Edge Functions:
 
 ```bash
@@ -41,4 +41,4 @@ supabase functions deploy review-request
 
 ## تصفية الروابط
 
-يدعم المتجر: `?cat=all` أو `?cat=books` أو `?cat=motivation` أو `?cat=skills` أو `?cat=hrd`. أي قيمة أخرى تُعامل كـ `all`.
+يدعم المتجر: `?cat=all` أو `?cat=motivation` أو `?cat=skills` أو `?cat=courses`. أي قيمة أخرى تُعامل كـ `all`.

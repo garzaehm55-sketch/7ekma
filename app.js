@@ -7,21 +7,18 @@ const supabase = demoMode ? null : window.supabase?.createClient(SUPABASE_URL, S
 
 const CATEGORIES = {
   all: 'الكل',
-  books: 'الكتب',
   motivation: 'التحفيز',
-  courses: 'الكورسات',
-  resources: 'المصادر'
+  skills: 'المهارات',
+  courses: 'الدورات'
 };
 
 const PRODUCTS = [
-  { id: 'book-mind', title: 'فن بناء العقلية القوية', category: 'books', format: 'PDF', price: 18000, colors: ['#5636a6', '#d35a91'] },
-  { id: 'book-success', title: 'من الفوضى إلى وضوح الأهداف', category: 'books', format: 'PDF', price: 22000, colors: ['#263b80', '#5c76bc'] },
   { id: 'motivation-daily', title: 'خطواتك اليومية نحو الإنجاز', category: 'motivation', format: 'سلسلة فيديو', price: 15000, colors: ['#a13d2e', '#e08a44'] },
   { id: 'motivation-focus', title: 'كيف تحافظ على شغفك؟', category: 'motivation', format: 'فيديو', price: 20000, colors: ['#66349a', '#b95b91'] },
+  { id: 'skill-focus', title: 'مهارات التركيز والإنتاجية', category: 'skills', format: 'سلسلة فيديو', price: 35000, colors: ['#155f70', '#42a783'] },
+  { id: 'skill-communication', title: 'التواصل الفعّال وبناء العلاقات', category: 'skills', format: 'دورة فيديو', price: 28000, colors: ['#286a55', '#68bd88'] },
   { id: 'course-growth', title: 'دورة التنمية البشرية المتكاملة', category: 'courses', format: 'دورة فيديو', price: 45000, colors: ['#8a3a20', '#d7a53d'] },
-  { id: 'course-productivity', title: 'إدارة الوقت والإنتاجية', category: 'courses', format: 'سلسلة دروس', price: 35000, colors: ['#155f70', '#42a783'] },
-  { id: 'resource-planner', title: 'منظم التخطيط الأسبوعي', category: 'resources', format: 'ملف PDF', price: 5000, colors: ['#286a55', '#68bd88'] },
-  { id: 'resource-workbook', title: 'دفتر تمارين بناء العادات', category: 'resources', format: 'كراسة عمل', price: 12000, colors: ['#2e4d91', '#6888c7'] }
+  { id: 'course-productivity', title: 'إدارة الوقت والإنتاجية', category: 'courses', format: 'سلسلة دروس', price: 35000, colors: ['#2e4d91', '#6888c7'] }
 ];
 
 const catalog = document.querySelector('#catalog');
